@@ -23,7 +23,7 @@ public class Provider {
             case "ChatGPT" -> """
                 🤖 Welcome to ChatGPT!
                 
-                🧠 Model: GPT-4o
+                🧠 Model: GPT-6 Luna
                 🏢 Provider: OpenAI
                 
                 ✨ Ready to assist with your queries!

@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit;
 
 public class OpenAIClient implements AIClient {
     private static final String API_URL = "https://api.openai.com/v1/chat/completions";
-    private static final String MODEL = "gpt-4o";
+    private static final String MODEL = "gpt-6-luna";
     private final OkHttpClient client;
     private final String apiKey;
     private final Gson gson;
@@ -39,8 +39,10 @@ public class OpenAIClient implements AIClient {
         JsonObject requestBody = new JsonObject();
         requestBody.addProperty("model", MODEL);
         requestBody.add("messages", messages);
+        // gpt-6-luna accepts temperature only with reasoning effort "none".
+        requestBody.addProperty("reasoning_effort", "none");
         requestBody.addProperty("temperature", 0.7);
-        requestBody.addProperty("max_tokens", 1000);
+        requestBody.addProperty("max_completion_tokens", 1000);
         
         Request request = new Request.Builder()
             .url(API_URL)
