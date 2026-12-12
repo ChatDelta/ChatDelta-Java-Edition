@@ -39,8 +39,10 @@ public class OpenAIClient implements AIClient {
         JsonObject requestBody = new JsonObject();
         requestBody.addProperty("model", MODEL);
         requestBody.add("messages", messages);
+        // gpt-6-luna accepts temperature only with reasoning effort "none".
+        requestBody.addProperty("reasoning_effort", "none");
         requestBody.addProperty("temperature", 0.7);
-        requestBody.addProperty("max_tokens", 1000);
+        requestBody.addProperty("max_completion_tokens", 1000);
         
         Request request = new Request.Builder()
             .url(API_URL)
