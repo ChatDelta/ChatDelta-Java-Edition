@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit;
 
 public class OpenAIClient implements AIClient {
     private static final String API_URL = "https://api.openai.com/v1/chat/completions";
-    private static final String MODEL = "gpt-4o";
+    private static final String MODEL = "gpt-6-luna";
     private final OkHttpClient client;
     private final String apiKey;
     private final Gson gson;
